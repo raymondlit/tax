@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深度解读：《乐企自用规范指引（试行）》</title>
+    <!-- Mermaid JS -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11.6.0/dist/mermaid.min.js">
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f4f7fc;
+            color: #1e293b;
+            line-height: 1.7;
+            padding: 30px 20px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            padding: 40px 50px;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+        }
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #0f3b5e;
+            text-align: center;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 50px;
+            background: #e9f0f9;
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+            width: fit-content;
+        }
+        .meta-card {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6edf8 100%);
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin-bottom: 45px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            align-items: center;
+            border: 1px solid #ccdbe9;
+        }
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+        .meta-item i {
+            font-size: 1.4rem;
+            color: #1e4a7a;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f3b5e;
+            border-left: 8px solid #1e4a7a;
+            padding-left: 20px;
+            margin: 50px 0 25px;
+        }
+        .sub-section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 30px 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+        .info-card {
+            background: #f8fafd;
+            border-radius: 18px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+        .info-card:hover {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+            border-color: #b9cee8;
+        }
+        .info-card h4 {
+            color: #0f3b5e;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .info-card li {
+            padding: 6px 0;
+            border-bottom: 1px dashed #dce3eb;
+        }
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+        .badge {
+            background: #dbeafe;
+            color: #1e4a7a;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        .case-box {
+            background: #fff9ed;
+            border-left: 6px solid #e07b39;
+            border-radius: 0 16px 16px 0;
+            padding: 25px 28px;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+        .case-box h4 {
+            color: #b45309;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        .mermaid-container {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            overflow-x: auto;
+        }
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .step {
+            background: #f1f5f9;
+            border-radius: 14px;
+            padding: 18px 22px;
+            flex: 1 1 200px;
+            border-top: 4px solid #1e4a7a;
+        }
+        .step-number {
+            background: #1e4a7a;
+            color: white;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+        th {
+            background: #0f3b5e;
+            color: white;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e9eef3;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:nth-child(even) {
+            background: #f8fafd;
+        }
+        .highlight {
+            background: #fef9c3;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .warning-note {
+            background: #fee9e9;
+            border: 1px solid #f7c6c6;
+            border-radius: 14px;
+            padding: 18px 24px;
+            margin: 25px 0;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .warning-note i {
+            color: #c53030;
+            font-size: 1.4rem;
+            margin-top: 2px;
+        }
+        hr {
+            margin: 40px 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+        .footer-note {
+            background: #f0f4ff;
+            border-radius: 16px;
+            padding: 22px 28px;
+            margin-top: 40px;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+        .flowchart-caption {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+        .concept-item {
+            background: #f0f4ff;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #dbeafe;
+        }
+        .concept-item .icon {
+            font-size: 2.2rem;
+            color: #1e4a7a;
+            margin-bottom: 8px;
+        }
+        .concept-item strong {
+            display: block;
+            font-size: 1.1rem;
+            color: #0f3b5e;
+            margin-bottom: 5px;
+        }
+        .concept-item p {
+            font-size: 0.85rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+        .role-table th:first-child {
+            width: 18%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 乐企自用规范指引（试行）</h1>
+        <div class="subtitle">
+            <i class="fas fa-file-contract"></i> 国家税务总局河南省税务局 · 2025年7月2日发布
+        </div>
+
+        <!-- 文件元信息卡片 -->
+        <div class="meta-card">
+            <div class="meta-item"><i class="fas fa-calendar-alt"></i> 发布日期：2025-07-02</div>
+            <div class="meta-item"><i class="fas fa-building"></i> 发布机关：国家税务总局河南省税务局</div>
+            <div class="meta-item"><i class="fas fa-tag"></i> 适用对象：符合条件的企业集团、分支机构等</div>
+            <div class="meta-item"><i class="fas fa-gavel"></i> 核心依据：金税四期·税收征管3.0数字化转型</div>
+        </div>
+
+        <!-- 概述部分 -->
+        <h2 class="section-title"><i class="fas fa-bullseye"></i> 一、文件核心概述</h2>
+        <p style="font-size:1.1rem; margin-bottom:20px;">
+            本指引适用于<strong>申请单位、直连单位和使用单位</strong>通过<strong>乐企平台</strong>，以税务信息系统与企业自有信息系统直连的方式，实现<strong>数电发票使用、税费申报</strong>等涉税业务的自动化办理[reference:0]。乐企（Natural System）是税务部门对接FTA税收征管3.0理念、实现"纳税人触达点前移"的重要举措，旨在推动企业实现<strong>业务、财务、税务一体化深度融合</strong>[reference:1]。
+        </p>
+        <p style="font-size:1.1rem; margin-bottom:20px;">
+            文件系统规定了乐企自用的<strong>相关概念、各方责任、接入条件与流程、服务与监督、异常情形处理、网络数据安全以及退出机制</strong>六大核心板块，为企业安全、合规地接入乐企平台提供了完整的操作规范。截至2025年1—8月，全国已有<strong>53家集团企业的约6000户纳税人</strong>享受了乐企直连的纳税申报服务[reference:2]。
+        </p>
+
+        <!-- 核心概念 -->
+        <h3 class="sub-section-title"><i class="fas fa-book-open"></i> 核心概念解析</h3>
+        <div class="concept-grid">
+            <div class="concept-item">
+                <div class="icon"><i class="fas fa-plug"></i></div>
+                <strong>乐企（Natural System）</strong>
+                <p>税务部门通过税企信息系统直连，提供规则内嵌、数据互通的涉税服务，实现"未税先联"[reference:3]</p>
+            </div>
+            <div class="concept-item">
+                <div class="icon"><i class="fas fa-server"></i></div>
+                <strong>乐企平台</strong>
+                <p>国家税务总局打造的数字化平台，提供接入申请、能力订阅、测试验证、规则应用、授权管理等功能[reference:4]</p>
+            </div>
+            <div class="concept-item">
+                <div class="icon"><i class="fas fa-laptop-code"></i></div>
+                <strong>直连平台</strong>
+                <p>已连接乐企平台、嵌入税费业务规则、完成改造的企业自有信息系统[reference:5]</p>
+            </div>
+            <div class="concept-item">
+                <div class="icon"><i class="fas fa-building"></i></div>
+                <strong>乐企自用</strong>
+                <p>申请单位通过直连平台，为本单位及下属单位提供数电发票使用、税费申报等涉税服务的模式[reference:6]</p>
+            </div>
+        </div>
+
+        <!-- 三方角色关系 -->
+        <h3 class="sub-section-title"><i class="fas fa-users"></i> 三方核心角色</h3>
+        <table class="role-table">
+            <tr><th>角色</th><th>定义</th><th>核心职责</th></tr>
+            <tr>
+                <td><strong>申请单位</strong></td>
+                <td>发起接入乐企平台的企业，一般为企业集团总部、总分支机构的总公司等[reference:7]</td>
+                <td>统筹乐企接入事宜，指定直连单位</td>
+            </tr>
+            <tr>
+                <td><strong>直连单位</strong></td>
+                <td>拥有或实际控制直连平台并具备独立法人资格的境内单位[reference:8]</td>
+                <td>负责直连平台与乐企平台对接，通知并管理使用单位，确保数据安全[reference:9]</td>
+            </tr>
+            <tr>
+                <td><strong>使用单位</strong></td>
+                <td>经直连单位备案后，通过直连平台使用涉税服务的单位，一般为下属单位[reference:10]</td>
+                <td>对业务真实性负责，依法依规办理涉税业务[reference:11]</td>
+            </tr>
+        </table>
+
+        <!-- 整体流程图 -->
+        <h2 class="section-title"><i class="fas fa-project-diagram"></i> 二、全景业务流程图</h2>
+        <p>下图展示了从申请单位发起接入到使用单位正常使用乐企服务的完整流程，涵盖接入、能力开通、日常使用、异常处理与退出五大阶段。</p>
+        <div class="mermaid-container">
+            <pre class="mermaid">
+flowchart TD
+    A["🏢 申请单位<br>确定直连单位"] --> B["📋 直连单位<br>提交接入申请材料"]
+    B --> C{"主管税务机关<br>审验材料"}
+    C -- 不通过 --> D["📝 补充/修改材料"]
+    D --> B
+    C -- 通过 --> E["🏛️ 省级税务机关<br>确认接入"]
+    E --> F["🔐 开通网络安全准入策略"]
+    F --> G["🔧 能力订阅与系统改造"]
+    G --> H["🧪 联调仿真测试"]
+    H --> I{"测试通过？"}
+    I -- 否 --> J["🔧 修复问题"]
+    J --> H
+    I -- 是 --> K["✅ 能力开通"]
+    K --> L["👥 使用单位接入确认"]
+    L --> M["💼 日常使用<br>数电发票/税费申报"]
+    M --> N{"运行监控"}
+    N -- 正常 --> M
+    N -- 异常 --> O{"异常类型"}
+    O -- 轻度 --> P["🔔 提示提醒"]
+    O -- 中度 --> Q["⚠️ 责令限期改正"]
+    O -- 严重 --> R["🚫 暂停涉税服务功能"]
+    R --> S{"限期内改正？"}
+    S -- 是 --> M
+    S -- 否 --> T["🚪 责令退出乐企<br>3年内不得重新申请"]
+    M --> U{"直连单位申请退出？"}
+    U -- 是 --> V["📤 终止服务备案<br>1年内不得重新申请"]
+    M --> W{"使用单位退出？"}
+    W -- 是 --> X["🔗 解除关联关系"]
+            </pre>
+            <div class="flowchart-caption">▲ 图：乐企自用全生命周期流程图（依据指引第2—6章内容绘制）</div>
+        </div>
+
+        <!-- 分项详细解读 -->
+        <h2 class="section-title"><i class="fas fa-search"></i> 三、六大板块详细解读</h2>
+
+        <!-- 1. 相关单位责任 -->
+        <h3 class="sub-section-title"><span class="step-number">1</span> 各方责任 —— 权责分明</h3>
+        <p>乐企自用涉及<strong>直连单位</strong>和<strong>使用单位</strong>两方，各自承担明确的法律和管理责任。直连单位是乐企服务的核心枢纽，负有对接、管理、安全保障和风险防控等全面职责。</p>
+
+        <div class="card-grid">
+            <div class="info-card">
+                <h4><i class="fas fa-shield-alt"></i> 直连单位责任（6项）</h4>
+                <ul>
+                    <li>🔗 负责直连平台与乐企平台对接</li>
+                    <li>📋 确保自身及使用单位符合接入条件</li>
+                    <li>📊 按要求提供涉税数据（经营身份、收入、货物流、资金流等）</li>
+                    <li>🛡️ 落实网络安全等级保护制度</li>
+                    <li>📄 提供数电发票服务须符合发票管理办法</li>
+                    <li>🔍 监管使用单位日常涉税行为，异常情况及时报告</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h4><i class="fas fa-check-circle"></i> 使用单位责任（3项）</h4>
+                <ul>
+                    <li>✅ 对业务真实性负责</li>
+                    <li>📤 配合直连单位上传相关涉税数据</li>
+                    <li>🚫 不得以涉税服务为由要求交易对象下载APP、关注公众号</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warning-note">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div>
+                <strong>关键合规要点：</strong>直连单位须向税务机关<strong>开放接口供在线审计</strong>，并承担因使用单位违法违规行为引发严重后果的<strong>连带责任</strong>[reference:12]。使用单位应当提供<strong>二维码、电子邮件、下载打印</strong>等多种数电发票交付方式，对个人消费者应优先提供二维码下载和免费打印，<strong>不得限定电子邮件作为唯一交付方式</strong>[reference:13]。
+            </div>
+        </div>
+
+        <!-- 2. 接入条件与流程 -->
+        <h3 class="sub-section-title"><span class="step-number">2</span> 接入条件与流程 —— 准入门槛</h3>
+        <p>乐企平台的接入分为<strong>直连单位接入</strong>和<strong>使用单位接入</strong>两个层次。直连单位须满足严格的五项基本条件，使用单位则须满足三项条件。</p>
+
+        <h4 style="color:#1e4a7a; margin: 20px 0 12px;">直连单位接入五项基本条件</h4>
+        <table>
+            <tr><th>序号</th><th>条件内容</th><th>说明</th></tr>
+            <tr><td>1</td><td>上一年度营业收入合计<strong>5000万元以上</strong></td><td>含直连单位及其备案使用单位[reference:14]</td></tr>
+            <tr><td>2</td><td>申请前12个月累计发票开票量及受票量<strong>≥1万份</strong>或累计开票金额<strong>≥1亿元</strong></td><td>含直连单位及其备案使用单位[reference:15]</td></tr>
+            <tr><td>3</td><td>上一年度纳税信用等级为<strong>A级或B级</strong></td><td>体现纳税合规性[reference:16]</td></tr>
+            <tr><td>4</td><td>近<strong>3年内</strong>不存在重大税收违法行为、未发生重大涉税舆情</td><td>合规记录要求[reference:17]</td></tr>
+            <tr><td>5</td><td>具备专业的信息化建设、服务、运维、安全能力</td><td>对拟接入系统具有软件著作权、使用权或相关授权[reference:18]</td></tr>
+        </table>
+
+        <div class="warning-note" style="background: #e8f4fd; border: 1px solid #b8d8f0;">
+            <i class="fas fa-star" style="color: #1e4a7a;"></i>
+            <div>
+                <strong>特殊行业灵活调整：</strong>对于<strong>医院、教育、水气热电、公共交通</strong>等民生保障类行业，以及<strong>大型国有企业、公共企事业单位、行业协会</strong>等申请接入乐企平台，税务机关可根据具体情况<strong>调整接入条件</strong>[reference:19]。这充分体现了政策的包容性和灵活性。
+            </div>
+        </div>
+
+        <h4 style="color:#1e4a7a; margin: 25px 0 12px;">直连单位接入流程六步走</h4>
+        <div class="steps">
+            <div class="step"><strong>① 提交申请</strong><br>通过乐企平台向主管税务机关提交接入材料</div>
+            <div class="step"><strong>② 税务机关审验</strong><br>主管税务机关审验材料，报省级确认</div>
+            <div class="step"><strong>③ 开通安全策略</strong><br>省级确认后开通税务网络安全准入</div>
+            <div class="step"><strong>④ 能力订阅与改造</strong><br>订阅乐企能力，完成系统改造和规则嵌入</div>
+            <div class="step"><strong>⑤ 联调仿真测试</strong><br>通过乐企平台测试中心完成测试</div>
+            <div class="step"><strong>⑥ 能力开通授权</strong><br>提交测试报告，税务机关确认后开通</div>
+        </div>
+
+        <h4 style="color:#1e4a7a; margin: 25px 0 12px;">接入需提交的材料清单</h4>
+        <table>
+            <tr><th>材料名称</th><th>内容说明</th></tr>
+            <tr><td>乐企自用直连接入（变更）信息表</td><td>附使用单位清单[reference:20]</td></tr>
+            <tr><td>乐企自用承诺书</td><td>承诺遵守相关法律法规和管理要求[reference:21]</td></tr>
+            <tr><td>项目报告（含三部分）</td><td>①业务情况说明 ②技术情况说明 ③涉税风险防控方案[reference:22]</td></tr>
+            <tr><td>软件著作权/使用权证明</td><td>证明对直连平台的信息系统具有合法权利[reference:23]</td></tr>
+            <tr><td>网络地址备案表</td><td>网络相关信息备案[reference:24]</td></tr>
+            <tr><td>固定IP专属使用证明</td><td>证明IP地址专属使用[reference:25]</td></tr>
+        </table>
+
+        <h4 style="color:#1e4a7a; margin: 25px 0 12px;">使用单位接入条件与流程</h4>
+        <table>
+            <tr><th>条件</th><th>内容</th></tr>
+            <tr><td>关联关系</td><td>须为申请单位的下属单位（集团成员、分支机构、股权控制单位等）[reference:26]</td></tr>
+            <tr><td>纳税信用</td><td>原则上为A级、B级或M级（非独立核算分支机构等除外）[reference:27]</td></tr>
+            <tr><td>接入流程</td><td>直连单位通过乐企平台通知→使用单位确认→填写信息→主管税务机关受理确认[reference:28]</td></tr>
+        </table>
+
+        <div class="case-box">
+            <h4>📌 案例一：河南投资集团开出全省首张乐企直连数电发票</h4>
+            <p><strong>背景：</strong>河南投资集团作为河南省大型国有企业集团，积极响应税务数字化转型号召，于2023年申请接入乐企平台，成为河南省首批乐企直连试点企业之一[reference:29]。</p>
+            <p><strong>操作流程：</strong></p>
+            <ol>
+                <li>集团总部作为申请单位，指定下属信息技术公司作为直连单位。</li>
+                <li>向主管税务机关提交接入申请材料（含信息表、承诺书、项目报告等）。</li>
+                <li>经省级税务机关确认后，完成网络安全准入策略开通。</li>
+                <li>完成自有信息系统改造和乐企规则嵌入，通过联调仿真测试。</li>
+                <li>成功开通数电发票能力，集团及下属单位通过直连平台实现自动化开票。</li>
+            </ol>
+            <p><strong>成效：</strong>集团实现了发票开具、查验、入账等全流程自动化管理，有效降低了运营成本，防范了涉税风险，为河南省大型企业集团接入乐企平台树立了标杆。</p>
+        </div>
+
+        <!-- 3. 服务与监督 -->
+        <h3 class="sub-section-title"><span class="step-number">3</span> 服务与监督 —— 运行保障</h3>
+        <p>乐企平台为企业提供<strong>能力文档、操作指引、版本升级通知</strong>等服务，直连单位可通过各地乐企推广运维服务渠道获取技术支持，也可通过<strong>征纳互动平台、12366热线、办税服务场所</strong>等咨询了解乐企相关信息[reference:30]。</p>
+
+        <div class="card-grid">
+            <div class="info-card">
+                <h4><i class="fas fa-sync-alt"></i> 日常监督三方面</h4>
+                <ul>
+                    <li><strong>基础信息变更：</strong>直连单位基础信息及IP地址变更时须及时报送[reference:31]</li>
+                    <li><strong>数据报送：</strong>按税务机关要求及时报送本单位和使用单位涉税数据[reference:32]</li>
+                    <li><strong>运行监控：</strong>乐企平台设置监控指标，对接入资格、风险点、运行稳定性进行预警[reference:33]</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h4><i class="fas fa-chart-line"></i> 全国推广成效</h4>
+                <ul>
+                    <li>2025年1—8月：<strong>53家集团企业、约6000户纳税人</strong>享受乐企直连服务[reference:34]</li>
+                    <li>攀枝花税务累计推广乐企服务<strong>581户</strong>[reference:35]</li>
+                    <li>税务机关创新实时校验、智能自检服务，即时监控申报纳税状况[reference:36]</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 4. 异常情形处理 -->
+        <h3 class="sub-section-title"><span class="step-number">4</span> 异常情形处理 —— 分级管控</h3>
+        <p>乐企平台建立了<strong>三级异常处理机制</strong>：提示提醒→责令限期改正→暂停服务/退出。根据异常情形的严重程度，逐级升级处理措施。</p>
+
+        <table>
+            <tr><th>级别</th><th>适用情形（直连单位）</th><th>处理措施</th></tr>
+            <tr>
+                <td><strong>一级：提示提醒</strong></td>
+                <td>系统改造不及时/违规改造；授权能力与行业不符；平台运行不稳定；未及时报送数据或变更信息[reference:37]</td>
+                <td>主管税务机关进行提示提醒</td>
+            </tr>
+            <tr>
+                <td><strong>二级：责令限期改正</strong></td>
+                <td>未按要求落实涉税风险防控措施或内嵌风险防控规则；因直连单位原因导致税务机关受到网络安全攻击[reference:38]</td>
+                <td>主管税务机关责令限期改正</td>
+            </tr>
+            <tr>
+                <td><strong>三级：暂停服务/退出</strong></td>
+                <td>伙同使用单位开展"团伙式"虚开发票、虚假申报；通过直连平台攻击税务信息系统造成严重后果[reference:39]</td>
+                <td>省级税务机关确认后暂停直连平台涉税服务功能；未在限期内改正的，责令退出乐企，<strong>3年内不得重新申请</strong>[reference:40]</td>
+            </tr>
+        </table>
+
+        <h4 style="color:#1e4a7a; margin: 25px 0 12px;">使用单位异常情形处理</h4>
+        <table>
+            <tr><th>异常情形</th><th>处理措施</th></tr>
+            <tr><td>未提供多种发票交付方式；限定电子邮件为唯一方式；未向个人消费者提供二维码下载/免费打印；开票时额外采集与交易无关信息；以涉税服务为由要求下载APP或关注公众号[reference:41]</td><td>受到消费者投诉的，责令限期改正；限期内未整改的，<strong>终止乐企接入</strong>[reference:42]</td></tr>
+            <tr><td>原关联关系解除</td><td>主管税务机关可终止其乐企接入[reference:43]</td></tr>
+        </table>
+
+        <div class="case-box">
+            <h4>📌 案例二：汕头医院接入乐企平台提升开票效率</h4>
+            <p><strong>背景：</strong>汕头市某大型医院作为民生保障类单位，在税务机关帮助下接入"乐企"平台，利用特殊行业灵活调整政策降低了准入门槛[reference:44]。</p>
+            <p><strong>操作流程：</strong></p>
+            <ol>
+                <li>医院作为使用单位，通过直连单位（集团总部）接入乐企平台。</li>
+                <li>完成系统改造后，患者缴费后系统自动触发开票流程。</li>
+                <li>医院提供二维码下载、自助打印、电子邮件等多种发票交付方式。</li>
+            </ol>
+            <p><strong>成效：</strong>发票开票速度大幅提升，患者缴费后只需在系统上点一点就可以自动开票，不仅减轻了医院前台工作人员的负担，还减少了患者在结算环节的等待时间，患者的就医体验明显提升。</p>
+        </div>
+
+        <div class="case-box">
+            <h4>📌 案例三：今麦郎集团率先接入乐企服务平台</h4>
+            <p><strong>背景：</strong>今麦郎食品股份有限公司作为行业龙头企业，成为河北省首批乐企直连试点企业，率先接入税务部门提供的乐企服务平台[reference:45]。</p>
+            <p><strong>操作流程：</strong></p>
+            <ol>
+                <li>集团总部作为申请单位，将企业资源系统（ERP）接入乐企服务平台。</li>
+                <li>完成系统改造和测试验证后，实现全集团数电发票自动化管理。</li>
+            </ol>
+            <p><strong>成效：</strong>企业可以更快捷、更准确地核对、匹配和处理各类财税数据，有效推动财务管理朝着"业票财税"一体化发展转型，大幅降低了交易成本和税务合规风险[reference:46]。</p>
+        </div>
+
+        <!-- 5. 网络与数据安全 -->
+        <h3 class="sub-section-title"><span class="step-number">5</span> 网络与数据安全 —— 安全底线</h3>
+        <p>网络与数据安全是乐企自用的<strong>生命线</strong>。指引从合规安全、网络安全、应用安全、数据安全四个维度提出了全面要求。</p>
+
+        <div class="card-grid">
+            <div class="info-card">
+                <h4><i class="fas fa-lock"></i> 合规安全</h4>
+                <ul>
+                    <li>按<strong>等级保护2.0标准</strong>（GB/T 22239-2019等）开展网络安全等级保护[reference:47]</li>
+                    <li>建立网络安全负责人制度，配备独立决策能力的负责人[reference:48]</li>
+                    <li>制定网络和数据安全应急预案，定期开展应急演练[reference:49]</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h4><i class="fas fa-firewall"></i> 网络安全</h4>
+                <ul>
+                    <li>采用<strong>防火墙、入侵检测/防御</strong>等技术构建网络入侵防御体系[reference:50]</li>
+                    <li>加强主机安全防护，最小化授权访问管理[reference:51]</li>
+                    <li>规范开展漏洞扫描，防止扫描探测流量转至税务机关[reference:52]</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h4><i class="fas fa-database"></i> 数据安全</h4>
+                <ul>
+                    <li>建立数据安全责任制和数据分类分级保护制度[reference:53]</li>
+                    <li>敏感数据传输须采取技术手段保障安全[reference:54]</li>
+                    <li>未取得使用单位授权，不得使用、更改或删除用户数据[reference:55]</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h4><i class="fas fa-history"></i> 应用安全</h4>
+                <ul>
+                    <li>提供完整统一的安全访问机制和权限管理[reference:56]</li>
+                    <li>重要行为审计记录保存期限<strong>不少于6个月</strong>[reference:57]</li>
+                    <li>确保使用单位各项操作具备完整日志记录[reference:58]</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warning-note">
+            <i class="fas fa-shield-alt"></i>
+            <div>
+                <strong>安全合规重点：</strong>直连单位须严格按照《网络安全法》《数据安全法》《个人信息保护法》等法律法规要求，落实直连平台安全保护职责，保障数据的<strong>完整性、保密性、可用性</strong>[reference:59]。避免发生发票数据、个人信息等敏感数据的违规采集、恶意篡改、信息泄露、非法买卖等安全问题[reference:60]。
+            </div>
+        </div>
+
+        <!-- 6. 乐企的退出 -->
+        <h3 class="sub-section-title"><span class="step-number">6</span> 乐企的退出 —— 有序退出机制</h3>
+        <p>乐企退出分为<strong>申请退出</strong>和<strong>责令退出</strong>两种类型，直连单位和使用单位均适用。</p>
+
+        <table>
+            <tr><th>退出类型</th><th>适用对象</th><th>核心规定</th><th>重新申请限制</th></tr>
+            <tr>
+                <td><strong>申请退出</strong></td>
+                <td>直连单位</td>
+                <td>终止服务前向主管税务机关进行终止服务备案；备案至退出期间不得新增使用单位[reference:61]</td>
+                <td><strong>1年内</strong>不得重新申请接入[reference:62]</td>
+            </tr>
+            <tr>
+                <td><strong>责令退出</strong></td>
+                <td>直连单位</td>
+                <td>发生异常情形被暂停涉税服务功能，且未在限期内改正的[reference:63]</td>
+                <td><strong>3年内</strong>不得重新申请接入[reference:64]</td>
+            </tr>
+            <tr>
+                <td><strong>申请退出</strong></td>
+                <td>使用单位</td>
+                <td>通过乐企平台解除原关联关系[reference:65]</td>
+                <td>—</td>
+            </tr>
+            <tr>
+                <td><strong>关联关系解除</strong></td>
+                <td>使用单位</td>
+                <td>原关联关系解除时，主管税务机关可终止其乐企接入[reference:66]</td>
+                <td>—</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <!-- 核心政策依据体系 -->
+        <h2 class="section-title"><i class="fas fa-gavel"></i> 四、核心政策与技术依据体系</h2>
+        <table>
+            <tr><th>依据文件</th><th>文号/标准号</th><th>主要规范内容</th></tr>
+            <tr><td>中华人民共和国发票管理办法及其实施细则</td><td>—</td><td>数电发票使用服务的法律依据[reference:67]</td></tr>
+            <tr><td>中华人民共和国网络安全法</td><td>—</td><td>网络安全等级保护制度的法律依据[reference:68]</td></tr>
+            <tr><td>中华人民共和国数据安全法</td><td>—</td><td>数据安全保护的法律依据[reference:69]</td></tr>
+            <tr><td>中华人民共和国个人信息保护法</td><td>—</td><td>个人信息保护的法律依据[reference:70]</td></tr>
+            <tr><td>信息安全技术网络安全等级保护基本要求</td><td>GB/T 22239-2019</td><td>网络安全等级保护2.0标准[reference:71]</td></tr>
+            <tr><td>信息安全技术网络安全等级保护定级指南</td><td>GB/T 22240-2020</td><td>网络安全等级保护定级标准[reference:72]</td></tr>
+            <tr><td>关于推广应用全面数字化电子发票的公告</td><td>国家税务总局公告2024年第11号</td><td>数电发票推广应用[reference:73]</td></tr>
+            <tr><td>乐企企业端安全接入指南</td><td>—</td><td>乐企企业端安全接入技术要求[reference:74]</td></tr>
+        </table>
+        <p style="margin-top:15px; color:#475569;">
+            乐企自用规范指引是<strong>金税四期</strong>税务数字化转型的重要制度支撑。金税四期的核心能力是<strong>"以数治税"</strong>——税务局能看到企业之间的关联交易、上下游链条、行业平均值，实现税收征管的智能化、精准化[reference:75]。乐企作为金税四期的核心抓手，通过"规则开放+数据直连"模式，为企业提供全流程数字化涉税服务[reference:76]。
+        </p>
+
+        <hr>
+
+        <!-- 实务要点总结 -->
+        <h2 class="section-title"><i class="fas fa-lightbulb"></i> 五、实务要点与风险提示</h2>
+        <div class="card-grid">
+            <div class="info-card">
+                <h4><i class="fas fa-check-circle"></i> 企业接入注意事项</h4>
+                <ul>
+                    <li>✅ 认真对照<strong>五项基本条件</strong>进行自我评估</li>
+                    <li>✅ 提前准备<strong>项目报告</strong>（业务说明、技术方案、风险防控）</li>
+                    <li>✅ 民生保障类行业可关注<strong>条件灵活调整</strong>政策</li>
+                    <li>✅ 接入前做好信息系统改造和<strong>网络安全等级保护</strong>建设</li>
+                    <li>✅ 建立完善的<strong>内部管理制度</strong>和应急预案</li>
+                    <li>✅ 直连单位须对使用单位进行<strong>有效监管</strong></li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h4><i class="fas fa-times-circle"></i> 风险提示</h4>
+                <ul>
+                    <li>⚠️ 直连单位承担使用单位违法违规的<strong>连带责任</strong></li>
+                    <li>⚠️ 被责令退出的直连单位<strong>3年内</strong>不得重新申请</li>
+                    <li>⚠️ "团伙式"虚开发票、攻击税务系统等严重违规将直接触发<strong>暂停服务</strong></li>
+                    <li>⚠️ 未提供多种发票交付方式可能被<strong>终止接入</strong></li>
+                    <li>⚠️ 数据安全违规可能面临<strong>法律追责</strong></li>
+                    <li>⚠️ 系统改造须严格遵循税务机关发布的<strong>乐企能力文档和规则</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <h4><i class="fas fa-info-circle"></i> 解读说明</h4>
+            <p>本文以国家税务总局河南省税务局2025年7月2日发布的《乐企自用规范指引（试行）》为核心依据，结合金税四期、税收征管3.0数字化转型背景，以及河南投资集团、今麦郎集团、汕头医院等乐企接入典型案例进行解读。乐企是税务部门推动"以数治税"、实现"业财税"一体化的战略性举措。企业接入乐企前应充分评估自身条件和技术能力，具体操作以当地税务机关最新要求为准，如有疑问建议咨询主管税务机关或专业税务顾问。</p>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>

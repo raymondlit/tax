@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>政策指引 | 国家税务总局河南省税务局</title>
+  <!-- 引入 Font Awesome 图标库 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f5f7fa;
+      font-family: "Helvetica Neue", Helvetica, "Microsoft YaHei", Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.6;
+      padding: 0 16px 30px;
+    }
+
+    /* 整体页面容器，模拟官网内容区 */
+    .page-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      margin-top: 0;
+    }
+
+    /* 头部区域：模仿河南税务局网站顶部配色 */
+    .official-header {
+      background: linear-gradient(135deg, #0a3b6e 0%, #0f4c81 100%);
+      padding: 22px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      color: white;
+      border-bottom: 3px solid #d4a843;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-icon {
+      font-size: 2.7rem;
+      color: #f5c84e;
+    }
+
+    .site-title h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .site-title .sub {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #d9e6f2;
+      margin-top: 4px;
+    }
+
+    .search-mock {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 30px;
+      padding: 8px 18px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* 面包屑导航 */
+    .breadcrumb {
+      background: #f0f4fc;
+      padding: 14px 32px;
+      font-size: 0.9rem;
+      color: #2c3e50;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb a {
+      color: #1e4a7a;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .breadcrumb i {
+      font-size: 0.75rem;
+      color: #7c8ba0;
+    }
+
+    /* 主内容区 */
+    .main-content {
+      padding: 28px 32px 40px;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+      border-bottom: 2px solid #e9edf4;
+      padding-bottom: 14px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0f3b5e;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .total-count {
+      background: #eef2f6;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      color: #1e3a5f;
+      font-weight: 500;
+    }
+
+    /* 政策列表表格风格 - 参考河南税务局列表样式 */
+    .policy-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+    }
+
+    .policy-table th {
+      background: #f8fafd;
+      color: #1e3b5c;
+      font-weight: 700;
+      padding: 16px 18px;
+      text-align: left;
+      border-bottom: 2px solid #dce3eb;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .policy-table td {
+      padding: 16px 18px;
+      border-bottom: 1px solid #edf1f7;
+      vertical-align: middle;
+      font-size: 0.96rem;
+      color: #2c3e50;
+    }
+
+    .policy-table tbody tr:hover {
+      background-color: #f5f9ff;
+      transition: background 0.2s;
+    }
+
+    .policy-title a {
+      font-weight: 600;
+      color: #0a3b6e;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .policy-title a:hover {
+      color: #c44536;
+      text-decoration: underline;
+    }
+
+    .policy-title i {
+      color: #d4a843;
+      font-size: 1rem;
+    }
+
+    .date-badge {
+      background: #f0f4fa;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: #2c3e50;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .category-tag {
+      background: #e6f0ff;
+      color: #0f4c81;
+      padding: 4px 14px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .action-icons a {
+      color: #5f6b7a;
+      margin: 0 5px;
+      font-size: 1.1rem;
+      transition: color 0.2s;
+    }
+
+    .action-icons a:hover {
+      color: #0f4c81;
+    }
+
+    /* 分页信息条 */
+    .pagination-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 25px;
+      padding: 12px 8px;
+      color: #475569;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .page-info {
+      background: #f7f9fc;
+      padding: 8px 18px;
+      border-radius: 20px;
+    }
+
+    .mock-pager {
+      display: flex;
+      gap: 8px;
+    }
+
+    .page-btn {
+      background: white;
+      border: 1px solid #ccd8e6;
+      padding: 8px 16px;
+      border-radius: 6px;
+      color: #1e3a5f;
+      font-weight: 500;
+      cursor: default;
+    }
+
+    .page-btn.active {
+      background: #0f4c81;
+      color: white;
+      border-color: #0f4c81;
+    }
+
+    /* 底部信息 */
+    .footer-meta {
+      background: #f0f4fc;
+      padding: 16px 32px;
+      border-top: 1px solid #dce3eb;
+      font-size: 0.85rem;
+      color: #4a5b6e;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    /* 响应式调整 */
+    @media (max-width: 768px) {
+      .official-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .policy-table th:nth-child(3),
+      .policy-table td:nth-child(3) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- 头部：模仿河南税务局网站配色 -->
+    <div class="official-header">
+      <div class="logo-area">
+        <i class="fas fa-landmark logo-icon"></i>
+        <div class="site-title">
+          <h1>国家税务总局河南省税务局</h1>
+          <div class="sub">State Taxation Administration of Henan Province</div>
+        </div>
+      </div>
+      <div class="search-mock">
+        <i class="fas fa-search"></i> 站内搜索
+      </div>
+    </div>
+
+    <!-- 面包屑导航 -->
+    <div class="breadcrumb">
+      <a href="#"><i class="fas fa-home"></i> 首页</a>
+      <i class="fas fa-chevron-right"></i>
+      <a href="#">政策文件</a>
+      <i class="fas fa-chevron-right"></i>
+      <span style="color:#1e3a5f;font-weight:500;">政策指引</span>
+    </div>
+
+    <!-- 主体内容：政策指引列表 -->
+    <div class="main-content">
+      <div class="section-header">
+        <h2>
+          <i class="fas fa-file-alt" style="color:#d4a843;"></i> 政策指引
+        </h2>
+        <span class="total-count"><i class="far fa-file-pdf"></i> 共 3 个文件</span>
+      </div>
+
+      <!-- 政策列表表格 -->
+      <table class="policy-table">
+        <thead>
+           <tr>
+              <th style="width: 55%;">文件标题</th>
+              <th style="width: 18%;">发布日期</th>
+              <th style="width: 15%;">分类</th>
+              <th style="width: 12%;">操作</th>
+           </tr>
+        </thead>
+        <tbody>
+          <!-- 条目1：乐企自用规范指引 -->
+          <tr>
+            <td class="policy-title">
+              <a href="国家税务总局河南省税务局关于乐企自用规范指引（试行）.html" target="_blank">
+                <i class="fas fa-link"></i> 国家税务总局河南省税务局关于乐企自用规范指引（试行）
+              </a>
+            </td>
+            <td>
+              <span class="date-badge"><i class="far fa-calendar-alt"></i> 2025-07-02</span>
+            </td>
+            <td>
+              <span class="category-tag"><i class="fas fa-tag"></i> 乐企·数字化</span>
+            </td>
+            <td class="action-icons">
+              <a href="国家税务总局河南省税务局关于乐企自用规范指引（试行）.html" title="查看详情" target="_blank"><i class="fas fa-eye"></i></a>
+              <a href="#" title="下载"><i class="fas fa-download"></i></a>
+            </td>
+          </tr>
+          <!-- 条目2：土地出让类非税收入缴费指引 -->
+          <tr>
+            <td class="policy-title">
+              <a href="土地出让类非税收入缴费指引（试行）.html" target="_blank">
+                <i class="fas fa-file-contract"></i> 土地出让类非税收入缴费指引（试行）
+              </a>
+            </td>
+            <td>
+              <span class="date-badge"><i class="far fa-calendar-alt"></i> 2023-12-29</span>
+            </td>
+            <td>
+              <span class="category-tag"><i class="fas fa-tag"></i> 非税收入·土地</span>
+            </td>
+            <td class="action-icons">
+              <a href="土地出让类非税收入缴费指引（试行）.html" title="查看详情" target="_blank"><i class="fas fa-eye"></i></a>
+              <a href="#" title="下载"><i class="fas fa-download"></i></a>
+            </td>
+          </tr>
+          <!-- 条目3：电力能源类非税收入缴费指引 -->
+          <tr>
+            <td class="policy-title">
+              <a href="《电力能源类非税收入缴费指引（试行）》.html" target="_blank">
+                <i class="fas fa-bolt"></i> 电力能源类非税收入缴费指引（试行）
+              </a>
+            </td>
+            <td>
+              <span class="date-badge"><i class="far fa-calendar-alt"></i> 2023-12-29</span>
+            </td>
+            <td>
+              <span class="category-tag"><i class="fas fa-tag"></i> 非税收入·电力</span>
+            </td>
+            <td class="action-icons">
+              <a href="《电力能源类非税收入缴费指引（试行）》.html" title="查看详情" target="_blank"><i class="fas fa-eye"></i></a>
+              <a href="#" title="下载"><i class="fas fa-download"></i></a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 模拟分页条 (参考官网风格) -->
+      <div class="pagination-row">
+        <div class="page-info">
+          <i class="fas fa-list"></i> 显示第 1-3 条，共 3 条记录
+        </div>
+        <div class="mock-pager">
+          <span class="page-btn active">1</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部信息 -->
+    <div class="footer-meta">
+      <span><i class="far fa-copyright"></i> 国家税务总局河南省税务局</span>
+      <span><i class="fas fa-phone-alt"></i> 纳税服务热线：12366</span>
+      <span><i class="fas fa-map-marker-alt"></i> 河南省郑州市</span>
+    </div>
+  </div>
+</body>
+</html>
